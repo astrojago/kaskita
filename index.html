@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d32">
+  <title>KasKita — Administrasi Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">K</div>
+      <div>
+        <h2>KasKita</h2>
+        <span>FINANCIAL MANAGEMENT</span>
+      </div>
+    </div>
+
+    <div class="nav-label">MENU UTAMA</div>
+    <nav class="navigation">
+      <button class="nav-item active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="transactions">
+        <span>⇄</span> Transaksi Kas
+      </button>
+      <button class="nav-item" data-page="members">
+        <span>♙</span> Data Anggota
+      </button>
+      <button class="nav-item" data-page="payments">
+        <span>✓</span> Pembayaran Iuran
+      </button>
+      <button class="nav-item" data-page="reports">
+        <span>▤</span> Laporan Keuangan
+      </button>
+    </nav>
+
+    <div class="nav-label settings-label">PREFERENSI</div>
+    <nav class="navigation">
+      <button class="nav-item" data-page="settings">
+        <span>⚙</span> Pengaturan
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-avatar">K</div>
+      <div>
+        <strong>Administrator</strong>
+        <small>Pengelola Kas</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+          <p class="breadcrumb">MANAJEMEN KEUANGAN / <span id="breadcrumb">DASHBOARD</span></p>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="header-date" id="currentDate"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="button button-light" id="exportButton">↓ Export</button>
+        <button class="button button-primary" id="addTransactionButton">
+          <span>＋</span> Tambah Transaksi
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+      <div class="welcome-row">
+        <div>
+          <h2>Selamat datang kembali!</h2>
+          <p>Berikut ringkasan keuangan kas hari ini.</p>
+        </div>
+        <span class="date-badge" id="todayBadge"></span>
+      </div>
+
+      <div class="balance-card">
+        <div>
+          <p class="balance-label">TOTAL SALDO KAS</p>
+          <h2 id="totalBalance">Rp0</h2>
+          <p class="balance-caption">Dana tersedia dalam kas bersama</p>
+        </div>
+        <div class="balance-icon">◉</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Pemasukan</span>
+            <span class="stat-icon income-icon">↗</span>
+          </div>
+          <h3 id="totalIncome">Rp0</h3>
+          <p>Seluruh dana masuk</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Pengeluaran</span>
+            <span class="stat-icon expense-icon">↙</span>
+          </div>
+          <h3 id="totalExpense">Rp0</h3>
+          <p>Seluruh dana keluar</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Anggota Aktif</span>
+            <span class="stat-icon member-icon">♙</span>
+          </div>
+          <h3 id="totalMembers">0</h3>
+          <p>Anggota terdaftar</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Iuran Bulan Ini</span>
+            <span class="stat-icon payment-icon">✓</span>
+          </div>
+          <h3 id="paymentProgress">0/0</h3>
+          <p>Anggota sudah membayar</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <h3>Aktivitas Keuangan</h3>
+              <p>Ringkasan pemasukan dan pengeluaran enam bulan terakhir.</p>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="dot green-dot"></i> Pemasukan</span>
+            <span><i class="dot red-dot"></i> Pengeluaran</span>
+          </div>
+          <div class="chart" id="financeChart"></div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <h3>Informasi Kas</h3>
+              <p>Ketentuan kas yang sedang berjalan.</p>
+            </div>
+            <span class="status-badge">Aktif</span>
+          </div>
+
+          <div class="info-list">
+            <div><span>Nama kas</span><strong id="infoName">Kas Bersama</strong></div>
+            <div><span>Iuran per anggota</span><strong id="infoFee">Rp50.000</strong></div>
+            <div><span>Periode iuran</span><strong id="infoPeriod">Bulanan</strong></div>
+            <div><span>Jatuh tempo</span><strong id="infoDue">Tanggal 10</strong></div>
+          </div>
+          <button class="text-button" data-page="settings">Atur informasi kas →</button>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-heading">
+          <div>
+            <h3>Transaksi Terbaru</h3>
+            <p>Aktivitas keuangan yang terakhir dicatat.</p>
+          </div>
+          <button class="text-button" data-page="transactions">Lihat semua →</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>KETERANGAN</th>
+                <th>KATEGORI</th>
+                <th>JENIS</th>
+                <th>NOMINAL</th>
+              </tr>
+            </thead>
+            <tbody id="recentTransactions"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSAKSI -->
+    <section class="page" id="transactions">
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Riwayat Transaksi</h2>
+            <p>Kelola seluruh pemasukan dan pengeluaran kas.</p>
+          </div>
+          <button class="button button-primary" id="addTransactionButton2">＋ Catat Transaksi</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="transactionSearch" placeholder="Cari keterangan transaksi...">
+          <select id="transactionFilter">
+            <option value="all">Semua transaksi</option>
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>KETERANGAN</th>
+                <th>KATEGORI</th>
+                <th>JENIS</th>
+                <th>NOMINAL</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANGGOTA -->
+    <section class="page" id="members">
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Data Anggota</h2>
+            <p>Informasi seluruh anggota yang tergabung dalam kas.</p>
+          </div>
+          <button class="button button-primary" id="addMemberButton">＋ Tambah Anggota</button>
+        </div>
+
+        <input type="search" class="search-input" id="memberSearch" placeholder="Cari nama anggota...">
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ANGGOTA</th>
+                <th>NO. TELEPON</th>
+                <th>STATUS</th>
+                <th>BERGABUNG</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="memberTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMBAYARAN -->
+    <section class="page" id="payments">
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Pembayaran Iuran</h2>
+            <p>Pantau pembayaran kas setiap anggota.</p>
+          </div>
+          <input type="month" id="paymentMonth" class="month-input">
+        </div>
+
+        <div class="payment-summary">
+          <div class="payment-box paid-box">
+            <span>Sudah membayar</span>
+            <h2 id="paidTotal">0</h2>
+            <p>Anggota lunas</p>
+          </div>
+          <div class="payment-box unpaid-box">
+            <span>Belum membayar</span>
+            <h2 id="unpaidTotal">0</h2>
+            <p>Menunggu pembayaran</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>NAMA ANGGOTA</th>
+                <th>NOMINAL IURAN</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="paymentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="page" id="reports">
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Laporan Keuangan</h2>
+            <p>Transparansi seluruh aktivitas keuangan kas.</p>
+          </div>
+          <button class="button button-primary" id="reportExport">↓ Unduh Laporan</button>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-box"><span>Pemasukan</span><h3 id="reportIncome">Rp0</h3></div>
+          <div class="report-box"><span>Pengeluaran</span><h3 id="reportExpense">Rp0</h3></div>
+          <div class="report-box"><span>Saldo Akhir</span><h3 id="reportBalance">Rp0</h3></div>
+        </div>
+
+        <h3 class="subheading">Rincian Transaksi</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>TANGGAL</th><th>KETERANGAN</th><th>JENIS</th><th>NOMINAL</th></tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="page" id="settings">
+      <div class="content-card settings-card">
+        <div class="section-heading">
+          <div>
+            <h2>Pengaturan Kas</h2>
+            <p>Sesuaikan informasi dan ketentuan pembayaran.</p>
+          </div>
+        </div>
+
+        <form id="settingsForm">
+          <div class="form-group">
+            <label>Nama kas</label>
+            <input id="settingName" required>
+          </div>
+          <div class="form-group">
+            <label>Nominal iuran per anggota</label>
+            <input type="number" id="settingFee" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>Periode pembayaran</label>
+            <select id="settingPeriod">
+              <option>Bulanan</option>
+              <option>Mingguan</option>
+              <option>Tahunan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tanggal jatuh tempo</label>
+            <input type="number" id="settingDue" min="1" max="31" required>
+          </div>
+          <button class="button button-primary">Simpan Pengaturan</button>
+        </form>
+
+        <div class="backup-section">
+          <h3>Cadangan Data</h3>
+          <p>Unduh salinan data untuk menghindari kehilangan informasi.</p>
+          <div class="backup-actions">
+            <button class="button button-light" id="backupButton">↓ Backup JSON</button>
+            <label class="button button-light upload-button">
+              ↑ Import Backup
+              <input type="file" id="restoreFile" accept=".json" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>KasKita · Administrasi keuangan bersama</footer>
+  </main>
+</div>
+
+<!-- MODAL TRANSAKSI -->
+<div class="modal" id="transactionModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h2 id="transactionModalTitle">Tambah Transaksi</h2><p>Masukkan detail transaksi kas.</p></div>
+      <button class="close-modal" data-close="transactionModal">×</button>
+    </div>
+    <form id="transactionForm">
+      <input type="hidden" id="transactionId">
+      <div class="form-group"><label>Jenis transaksi</label>
+        <select id="transactionType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+      </div>
+      <div class="form-group"><label>Keterangan</label><input id="transactionDescription" required placeholder="Contoh: Iuran anggota"></div>
+      <div class="form-group"><label>Kategori</label>
+        <select id="transactionCategory">
+          <option>Iuran anggota</option><option>Donasi</option><option>Operasional</option><option>Konsumsi</option><option>Perlengkapan</option><option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Nominal (Rp)</label><input type="number" min="1" id="transactionAmount" required></div>
+      <div class="form-group"><label>Tanggal transaksi</label><input type="date" id="transactionDate" required></div>
+      <div class="modal-actions"><button type="button" class="button button-light" data-close="transactionModal">Batal</button><button class="button button-primary">Simpan Transaksi</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL ANGGOTA -->
+<div class="modal" id="memberModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h2 id="memberModalTitle">Tambah Anggota</h2><p>Lengkapi informasi anggota.</p></div>
+      <button class="close-modal" data-close="memberModal">×</button>
+    </div>
+    <form id="memberForm">
+      <input type="hidden" id="memberId">
+      <div class="form-group"><label>Nama lengkap</label><input id="memberName" required></div>
+      <div class="form-group"><label>Nomor telepon</label><input id="memberPhone"></div>
+      <div class="form-group"><label>Status anggota</label>
+        <select id="memberStatus"><option>Aktif</option><option>Nonaktif</option></select>
+      </div>
+      <div class="modal-actions"><button type="button" class="button button-light" data-close="memberModal">Batal</button><button class="button button-primary">Simpan Anggota</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
